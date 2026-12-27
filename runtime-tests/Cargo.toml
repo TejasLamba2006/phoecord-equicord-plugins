@@ -1,0 +1,17 @@
+# Runs the built packages in PhoeCord's own plugin runtime. Its own workspace: it brings in the
+# whole WebAssembly engine, which the plugins themselves do not need.
+[package]
+name = "runtime-tests"
+version = "0.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[dependencies]
+
+[dev-dependencies]
+phoecord-core = { git = "https://github.com/Nanda070/phoecord", rev = "9927ee26efd8def5ad806c93953578760039f7cb" }
+phoecord-plugin-runtime = { git = "https://github.com/Nanda070/phoecord", rev = "9927ee26efd8def5ad806c93953578760039f7cb" }
+serde_json = "1"
+
+[workspace]

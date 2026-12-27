@@ -1,0 +1,29 @@
+id = "blur_nsfw"
+name = "BlurNSFW"
+version = "0.1.0"
+description = "Covers pictures and videos in NSFW channels until you click them"
+authors = ["Ven", "TejasLamba2006"]
+vencord = "BlurNSFW"
+layers = ["network"]
+api = 1
+
+events = [
+    "dispatch:MESSAGE_CREATE",
+    "dispatch:MESSAGE_UPDATE",
+    "dispatch:CHANNEL_UPDATE",
+    "rest_response:GET /channels/*/messages",
+]
+# Asks Discord whether a channel is NSFW, once for each channel you open that has pictures or videos.
+rights = ["rest"]
+
+[[setting]]
+key = "blurAllChannels"
+kind = "bool"
+default = false
+label = "setting-blur-all-channels"
+
+[[setting]]
+key = "ignoredChannels"
+kind = "text"
+default = ""
+label = "setting-ignored-channels"

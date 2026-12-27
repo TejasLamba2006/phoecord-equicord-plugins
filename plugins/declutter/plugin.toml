@@ -1,0 +1,52 @@
+id = "declutter"
+name = "Declutter"
+version = "0.1.0"
+description = "Hides avatar decorations, nameplates and server tags"
+authors = ["Leon135", "prism", "Kyuuhachi", "SomeAspy", "TejasLamba2006"]
+vencord = "Declutter"
+layers = ["network"]
+api = 1
+
+# What brings users to the screen: messages, member lists, DMs, voice and profiles.
+events = [
+    "dispatch:READY",
+    "dispatch:PHOECORD_TIMER",
+    "dispatch:MESSAGE_CREATE",
+    "dispatch:MESSAGE_UPDATE",
+    "dispatch:GUILD_MEMBER_LIST_UPDATE",
+    "dispatch:GUILD_MEMBERS_CHUNK",
+    "dispatch:GUILD_MEMBER_ADD",
+    "dispatch:GUILD_MEMBER_UPDATE",
+    "dispatch:PRESENCE_UPDATE",
+    "dispatch:USER_UPDATE",
+    "dispatch:TYPING_START",
+    "dispatch:VOICE_STATE_UPDATE",
+    "dispatch:RELATIONSHIP_ADD",
+    "dispatch:CHANNEL_CREATE",
+    "dispatch:THREAD_MEMBERS_UPDATE",
+    "rest_response:GET /channels/*/messages*",
+    "rest_response:POST /channels/preload-messages",
+    "rest_response:GET /guilds/*/messages/search",
+    "rest_response:GET /users/*/profile",
+]
+# `rest` reads your account, DM and friend lists after a start, `emit_dispatch` shows them again without
+# the clutter, `plugins` asks whether Decor is on.
+rights = ["rest", "emit_dispatch", "plugins"]
+
+[[setting]]
+key = "removeAvatarDecoration"
+kind = "bool"
+default = false
+label = "setting-avatar-decoration"
+
+[[setting]]
+key = "removeNameplate"
+kind = "bool"
+default = true
+label = "setting-nameplate"
+
+[[setting]]
+key = "removeClanTag"
+kind = "bool"
+default = true
+label = "setting-clan-tag"

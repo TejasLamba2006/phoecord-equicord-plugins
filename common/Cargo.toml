@@ -1,0 +1,11 @@
+[package]
+name = "common"
+description = "Payload helpers shared by the plugins"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+phoecord.workspace = true
+serde_json.workspace = true

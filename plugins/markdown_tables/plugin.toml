@@ -1,0 +1,16 @@
+id = "markdown_tables"
+name = "MarkdownTables"
+version = "0.1.0"
+description = "Shows Markdown tables in messages from other people as aligned columns"
+authors = ["yafyx", "TejasLamba2006"]
+vencord = "MarkdownTables"
+layers = ["network"]
+api = 1
+
+events = [
+    "dispatch:MESSAGE_CREATE",
+    "dispatch:MESSAGE_UPDATE",
+    "rest_response:GET /channels/*/messages",
+    "rest_response:POST /channels/preload-messages",
+]
+rights = []
