@@ -142,7 +142,7 @@ fn refresh(hide: Hide, attempt: u32) {
     // The user's own account is in neither list.
     match host::rest("GET", "/users/@me", None) {
         Ok(answer) if answer.status == 200 => {
-            if let Some(frame) = answer.body.and_then(|me| own_frame(hide, &me)) {
+            for frame in answer.body.iter().flat_map(|me| own_frames(hide, me)) {
                 let _ = host::emit_dispatch(&frame);
             }
         }
@@ -170,11 +170,15 @@ fn refresh(hide: Hide, attempt: u32) {
     ));
 }
 
-/// A `USER_UPDATE` for the user's own panel, when something is hidden there. Only what the change
-/// needs: the client keeps the fields it is not told about, such as the Nitro level FakeNitro sets.
-fn own_frame(hide: Hide, me: &Tree) -> Option<Tree> {
+/// The updates for the user's own account, when something is hidden there. The account panel goes
+/// by `USER_UPDATE`, which leaves the tag next to the user's messages as it was (Phoenix
+/// 2.0.102204); that one goes by `PRESENCE_UPDATE`. Only what the change needs: the client keeps the fields it is not told about, such as the Nitro level FakeNitro sets.
+fn own_frames(hide: Hide, me: &Tree) -> Vec<Tree> {
     let mut user = to_json_at(me, 0);
-    user.as_object_mut()?.retain(|key, _| {
+    let Some(fields) = user.as_object_mut() else {
+        return Vec::new();
+    };
+    fields.retain(|key, _| {
         matches!(
             key.as_str(),
             "id" | "username"
@@ -187,8 +191,16 @@ fn own_frame(hide: Hide, me: &Tree) -> Option<Tree> {
                 | "clan"
         )
     });
-    let mut frame = from_json(&json!({"op": 0, "t": "USER_UPDATE", "d": user}));
-    hide.clean(&mut frame).then_some(frame)
+    [
+        ("USER_UPDATE", user.clone()),
+        ("PRESENCE_UPDATE", json!({"user": user})),
+    ]
+    .into_iter()
+    .filter_map(|(name, d)| {
+        let mut frame = from_json(&json!({"op": 0, "t": name, "d": d}));
+        hide.clean(&mut frame).then_some(frame)
+    })
+    .collect()
 }
 
 /// For each user in `list` that has something hidden: the id, and a `PRESENCE_UPDATE` with the
@@ -321,10 +333,10 @@ mod tests {
         let mut me = user("7");
         me["email"] = json!("someone@example.com");
         me["premium_type"] = json!(0);
-        let d = to_json(&own_frame(ALL, &from_json(&me)).unwrap())["d"].clone();
+        let d = to_json(&own_frames(ALL, &from_json(&me))[0])["d"].clone();
         assert!(d.get("email").is_none() && d.get("premium_type").is_none());
         assert!(d["primary_guild"].is_null() && d["username"] == "someone");
-        assert!(own_frame(ALL, &from_json(&json!({"id": "7", "clan": null}))).is_none());
+        assert!(own_frames(ALL, &from_json(&json!({"id": "7", "clan": null}))).is_empty());
     }
 
     #[test]

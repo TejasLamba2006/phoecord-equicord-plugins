@@ -1,6 +1,6 @@
 id = "better_plus_reacts"
 name = "BetterPlusReacts"
-version = "0.1.0"
+version = "0.1.1"
 description = "Send ++:emoji: to react to the second-newest message, +++:emoji: to the third-newest and so on. Reacts through Discord's API as you"
 authors = ["Joona", "TejasLamba2006"]
 vencord = "BetterPlusReacts"

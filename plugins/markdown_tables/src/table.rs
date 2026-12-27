@@ -6,7 +6,8 @@
 //! Copyright (c) 2026 Vendicated and contributors
 //!
 //! Added here: code anywhere in the message and spoilers are left alone, and so is a table whose
-//! links, mentions or timestamps would stop working inside a code block.
+//! links, mentions or timestamps would stop working inside a code block. A separator needs one
+//! dash, as on GitHub, where the original asks for three.
 
 use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 
@@ -221,7 +222,7 @@ fn separator(line: &str) -> Option<Vec<Align>> {
         .map(|cell| {
             let dashes = cell.strip_prefix(':').unwrap_or(cell);
             let dashes = dashes.strip_suffix(':').unwrap_or(dashes);
-            if dashes.len() < 3 || dashes.bytes().any(|b| b != b'-') {
+            if dashes.is_empty() || dashes.bytes().any(|b| b != b'-') {
                 return None;
             }
             Some(match (cell.starts_with(':'), cell.ends_with(':')) {
@@ -477,6 +478,16 @@ mod tests {
     }
 
     #[test]
+    fn a_short_separator_is_enough() {
+        for rule in ["|:--|--:|", "|-|-|"] {
+            assert!(
+                render_tables(&format!("|a|b|\n{rule}\n|1|2|")).is_some(),
+                "{rule}"
+            );
+        }
+    }
+
+    #[test]
     fn short_and_long_rows_fit_the_header() {
         let text = "|a|b|\n|---|---|\n|1|\n|1|2|3|";
         let want = "```\na │ b\n──┼──\n1 │\n1 │ 2\n```";
@@ -584,7 +595,7 @@ mod tests {
         same("a | b");
         same("this | that\nand | more");
         same("|a|b|\n|---|---|");
-        same("|a|b|\n|--|--|\n|1|2|");
+        same("|a|b|\n|:|:|\n|1|2|");
         same("no pipes");
     }
 }

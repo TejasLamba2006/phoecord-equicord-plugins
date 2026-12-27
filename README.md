@@ -16,7 +16,7 @@ PhoeCord does not let an add-on plugin draw anything or patch the client. These 
 ## Install
 
 1. Download the ZIP of the plugin you want from the [latest release](https://github.com/TejasLamba2006/phoecord-equicord-plugins/releases/latest).
-2. Run `phoecord install` with the file, for example `phoecord install declutter-0.1.0.zip`, or pick the ZIP under "Add plugin" in the PhoeCord window.
+2. Run `phoecord install` with the file, for example `phoecord install declutter-0.1.1.zip`, or pick the ZIP under "Add plugin" in the PhoeCord window.
 3. PhoeCord lists what the plugin can see and do, and warns that the package is not from its catalog. Say yes and it is switched on.
 
 If PhoeCord runs inside Discord (the usual way on Windows), restart Discord. Messages that are already on screen change the next time they are loaded.

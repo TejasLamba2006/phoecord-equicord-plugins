@@ -1,6 +1,6 @@
 id = "declutter"
 name = "Declutter"
-version = "0.1.0"
+version = "0.1.1"
 description = "Hides avatar decorations, nameplates and server tags"
 authors = ["Leon135", "prism", "Kyuuhachi", "SomeAspy", "TejasLamba2006"]
 vencord = "Declutter"

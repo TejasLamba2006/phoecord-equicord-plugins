@@ -427,6 +427,7 @@ fn declutter_survives_a_big_ready_and_cleans_its_lists() {
         p.host.dispatched,
         [
             update("USER_UPDATE", plain("900")),
+            update("PRESENCE_UPDATE", json!({"user": plain("900")})),
             update("PRESENCE_UPDATE", json!({"user": plain("5")})),
             update("PRESENCE_UPDATE", json!({"user": plain("6")})),
         ]

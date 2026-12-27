@@ -1,6 +1,6 @@
 id = "blur_nsfw"
 name = "BlurNSFW"
-version = "0.1.0"
+version = "0.1.1"
 description = "Covers pictures and videos in NSFW channels until you click them"
 authors = ["Ven", "TejasLamba2006"]
 vencord = "BlurNSFW"

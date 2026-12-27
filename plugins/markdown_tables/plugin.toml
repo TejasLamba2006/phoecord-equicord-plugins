@@ -1,6 +1,6 @@
 id = "markdown_tables"
 name = "MarkdownTables"
-version = "0.1.0"
+version = "0.1.1"
 description = "Shows Markdown tables in messages from other people as aligned columns"
 authors = ["yafyx", "TejasLamba2006"]
 vencord = "MarkdownTables"
